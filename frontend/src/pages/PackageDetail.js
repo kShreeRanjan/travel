@@ -220,11 +220,8 @@ const PackageDetail = () => {
   const handleStripePayment = async () => {
     setIsPaying(true);
     try {
-      // Create Stripe payment intent
-      const paymentIntent = await bookingsAPI.createStripePaymentIntent(booking.id);
-      
-      // Redirect to Stripe Checkout
-      window.location.href = paymentIntent.checkoutUrl;
+      // Redirect to mock Stripe Checkout
+      window.location.href = `/checkout/stripe/${booking.id}`;
     } catch (err) {
       console.error('Payment error:', err);
       toast.error('Payment initiation failed');
@@ -539,7 +536,7 @@ const PackageDetail = () => {
                   onClick={handleStripePayment}
                   disabled={isPaying}
                 >
-                  {isPaying ? 'Processing...' : 'Pay with Stripe'}
+                  {isPaying ? 'Redirecting…' : 'Pay with Stripe'}
                 </button>
               )}
               {booking.paymentStatus === 'paid' && (

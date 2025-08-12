@@ -83,7 +83,13 @@ const limiter = rateLimit({
 // app.use(limiter); // Disabled for development to prevent 'Too many requests' errors
 
 // Body parser
-app.use(express.json({ limit: '10mb' }));
+// IMPORTANT: Skip JSON parsing for Stripe webhook so we can verify the raw body
+app.use((req, res, next) => {
+  if (req.originalUrl === '/api/bookings/stripe-webhook') {
+    return next();
+  }
+  return express.json({ limit: '10mb' })(req, res, next);
+});
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // CORS

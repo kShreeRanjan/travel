@@ -347,6 +347,10 @@ export const bookingsAPI = {
     const response = await api.post(`/bookings/${bookingId}/payment`, paymentData);
     return response.data;
   },
+  getBookingById: async (id) => {
+    const response = await api.get(`/bookings/${id}`);
+    return response.data;
+  },
   getUserBookings: async () => {
     const response = await api.get('/bookings');
     return response.data;
