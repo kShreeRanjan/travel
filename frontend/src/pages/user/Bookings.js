@@ -135,6 +135,14 @@ const Bookings = () => {
                 </div>
               </div>
 
+              {booking.paymentStatus === 'paid' && (
+                <div className="mb-4 p-3 bg-green-50 border border-green-100 rounded">
+                  <div className="text-sm text-green-800">
+                    <span className="font-medium">Payment ID:</span> {booking.paymentId}
+                  </div>
+                </div>
+              )}
+
               <div className="flex items-center justify-between">
                 <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getStatusColor(booking.status)}`}>
                   {booking.status}

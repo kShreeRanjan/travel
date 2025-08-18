@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from 'react-query';
 import { packagesAPI, bookingsAPI, reviewsAPI } from '../services/api';
 import { useAuth } from '../contexts/AuthContext';
@@ -11,6 +11,7 @@ import toast from 'react-hot-toast';
 
 const PackageDetail = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
   const queryClient = useQueryClient();
   const [userLocation, setUserLocation] = useState('Karnataka');
@@ -217,17 +218,10 @@ const PackageDetail = () => {
     }
   };
 
-  const handleStripePayment = async () => {
+  const handleStripePayment = () => {
+    if (!booking?.id) return;
     setIsPaying(true);
-    try {
-      // Redirect to Stripe Checkout
-      window.location.href = `/checkout/stripe/${booking.id}`;
-    } catch (err) {
-      console.error('Payment error:', err);
-      toast.error('Payment initiation failed');
-    } finally {
-      setIsPaying(false);
-    }
+    navigate(`/checkout/stripe/${booking.id}`);
   };
 
   // Add a mapping from package names to local image files
