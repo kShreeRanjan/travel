@@ -220,7 +220,7 @@ const PackageDetail = () => {
   const handleStripePayment = async () => {
     setIsPaying(true);
     try {
-      // Redirect to mock Stripe Checkout
+      // Redirect to Stripe Checkout
       window.location.href = `/checkout/stripe/${booking.id}`;
     } catch (err) {
       console.error('Payment error:', err);
