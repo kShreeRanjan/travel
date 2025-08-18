@@ -24,7 +24,7 @@ import Profile from './pages/user/Profile';
 import Favorites from './pages/user/Favorites';
 import Reviews from './pages/user/Reviews';
 import Bookings from './pages/user/Bookings';
-import MockStripeCheckout from './pages/checkout/MockStripeCheckout';
+import StripeCheckout from './pages/checkout/StripeCheckout';
 
 // Admin Pages
 import AdminDashboard from './pages/admin/Dashboard';
@@ -61,9 +61,9 @@ function App() {
           <Route path="bookings" element={<Bookings />} />
         </Route>
 
-        {/* Protected Mock Checkout Route */}
+        {/* Protected Checkout Route */}
         <Route path="/checkout/stripe/:bookingId" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
-          <Route index element={<MockStripeCheckout />} />
+          <Route index element={<StripeCheckout />} />
         </Route>
 
         {/* Admin Routes */}

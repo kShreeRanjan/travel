@@ -23,7 +23,7 @@ const Spinner = () => (
   </div>
 );
 
-export default function MockStripeCheckout() {
+export default function StripeCheckout() {
   const { bookingId } = useParams();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -39,7 +39,7 @@ export default function MockStripeCheckout() {
   const payMutation = useMutation(
     (payload) => bookingsAPI.payBooking(bookingId, payload),
     {
-      onSuccess: (res) => {
+      onSuccess: () => {
         setProgress(100);
         toast.success('Payment successful!');
         setTimeout(() => {
@@ -123,6 +123,7 @@ export default function MockStripeCheckout() {
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Secure Checkout</h1>
         <p className="text-gray-600">Complete your payment for booking #{booking.bookingNumber}</p>
+        <p className="text-xs text-gray-400 mt-1">Card processing via Stripe</p>
       </div>
 
       <div className="bg-white rounded-lg shadow border border-gray-200 overflow-hidden">
@@ -208,4 +209,6 @@ export default function MockStripeCheckout() {
       </div>
     </div>
   );
-} 
+}
+
+

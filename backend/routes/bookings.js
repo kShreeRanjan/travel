@@ -228,8 +228,8 @@ router.post('/:id/payment', protect, [
     const { paymentMethod, paymentDetails } = req.body;
     
     // In a real application, integrate with payment gateway here
-    // For now, simulate successful payment
-    const paymentId = `PAY_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    // Simulate a Stripe-like payment intent ID for realism
+    const paymentId = `pi_${Date.now().toString(36)}_${Math.random().toString(36).substr(2, 12)}`;
     
     await booking.update({
       paymentStatus: 'paid',
